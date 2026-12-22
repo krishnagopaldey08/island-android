@@ -1,1 +1,277 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f7fb">
+<title>Island — Personal Dynamic Island · Version 03</title>
+<style>
+:root{--bg:#f5f6fa;--surface:#fff;--ink:#172033;--muted:#788195;--line:#e8ebf2;--blue:#4169e1;--green:#19b56b;--shadow:0 14px 38px rgba(31,45,78,.08)}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#f5f7fc,#eef1f8);font-family:Inter,system-ui,-apple-system,"Noto Sans Bengali",sans-serif;color:var(--ink)}
+.shell{max-width:520px;margin:0 auto;min-height:100vh;padding:22px 18px 40px}
+header{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 20px}
+.brand{font-size:26px;font-weight:800;letter-spacing:-1px}.brand span{color:var(--blue)}
+.pill{font-size:11px;color:#138653;background:#e5f8ef;padding:7px 11px;border-radius:20px;font-weight:700;display:flex;align-items:center;gap:6px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.status{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:17px 18px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.status strong{display:block;font-size:14px}.status small{display:block;color:var(--muted);margin-top:4px;font-size:12px}
+.master{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:24px 20px 22px;text-align:center;box-shadow:var(--shadow);margin-bottom:20px}
+.eyebrow{font-size:13px;color:#687287;font-weight:700;letter-spacing:.3px}
+.power{width:82px;height:82px;border:0;border-radius:50%;margin:20px auto 13px;background:var(--green);color:#fff;display:grid;place-items:center;box-shadow:0 9px 22px rgba(25,181,107,.25);cursor:pointer;transition:background .2s,box-shadow .2s,transform .2s}.power-mark{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.power.off{background:#e04444;box-shadow:0 9px 22px rgba(224,68,68,.22)}.power:active{transform:scale(.96)}
+.helper{font-size:12px;color:var(--muted)}
+.section-title{font-size:12px;color:#8790a1;font-weight:800;letter-spacing:1.2px;margin:24px 5px 10px;text-transform:uppercase}
+.menu{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.item{width:100%;display:flex;align-items:center;gap:14px;padding:16px 15px;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left;color:inherit;cursor:pointer}
+.item:last-child{border-bottom:0}.item:active{background:#f8f9fc}
+.ico{width:39px;height:39px;display:grid;place-items:center;border-radius:13px;background:#f0f3ff;color:#526bd0;font-size:19px;flex:none}
+.copy{min-width:0;flex:1}.copy b{display:block;font-size:14px}.copy small{display:block;font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:4px}
+.chev{color:#929bad;font-size:21px}.sub{font-size:11px;color:#a0a7b5;margin-top:3px}
+.panel{display:none;background:var(--bg);border:0;border-radius:0;padding:22px 18px 40px;margin:0;box-shadow:none}.panel.open{display:block;position:fixed;inset:0;z-index:1000;width:100%;height:100vh;height:100dvh;max-width:520px;margin:0 auto;overflow-y:auto;overscroll-behavior:contain;padding-top:calc(22px + env(safe-area-inset-top));padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+.panel-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}.back{border:0;background:#f0f2f7;border-radius:10px;padding:7px 11px;color:#536078;cursor:pointer}.panel h2{font-size:18px;margin:0}.panel p{font-size:12px;color:var(--muted);line-height:1.5}
+.app-row{display:flex;align-items:center;gap:11px;padding:12px 2px;border-bottom:1px solid var(--line)}.app-row:last-child{border:0}.app-icon{width:34px;height:34px;border-radius:11px;background:#f1f3fb;display:grid;place-items:center}.app-info{flex:1}.app-info b{font-size:13px;display:block}.app-info small{font-size:11px;color:var(--muted)}
+.switch{width:42px;height:25px;border:0;border-radius:20px;background:#d9deea;padding:3px;cursor:pointer;transition:.2s}.switch:after{content:"";display:block;width:19px;height:19px;background:white;border-radius:50%;box-shadow:0 1px 4px #0002;transition:.2s}.switch.on{background:var(--blue)}.switch.on:after{transform:translateX(17px)}
+.choice{display:flex;gap:10px;margin:12px 0}.choice button{flex:1;text-align:left;padding:13px;border:1.5px solid var(--line);border-radius:15px;background:#fff;color:var(--ink);cursor:pointer}.choice button.active{border-color:var(--blue);background:#f5f7ff}.choice b{font-size:13px;display:block}.choice small{font-size:11px;color:var(--muted);display:block;margin-top:6px;line-height:1.4}
+.range{width:100%;accent-color:var(--blue)}.range-label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:16px}
+.note{background:#f5f7fc;border-radius:14px;padding:12px;font-size:11px;color:#687287;line-height:1.5;margin:12px 0}
+.primary{border:0;border-radius:12px;padding:11px 14px;background:var(--blue);color:white;font-weight:700;cursor:pointer}
+footer{text-align:center;color:#9aa2b1;font-size:10px;margin:24px 0 0}
+/* Version 03 controls */
+.setting-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.setting-card b{font-size:13px}.setting-card small{display:block;color:var(--muted);font-size:11px;line-height:1.5;margin-top:4px}
+.setting-line{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0;font-size:12px}
+.setting-line input[type=color]{width:44px;height:34px;border:1px solid var(--line);border-radius:9px;background:transparent;padding:2px}
+.setting-line input[type=range]{flex:1;min-width:90px;accent-color:var(--blue)}
+.setting-line select{max-width:52%;border:1px solid var(--line);border-radius:9px;padding:8px;background:var(--surface);color:var(--ink)}
+.setting-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.secondary{border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:var(--surface);color:var(--ink);font-weight:650;cursor:pointer;font-size:12px}
+#restoreFile{display:none}.feature-note{font-size:10px;color:var(--muted);line-height:1.5;margin-top:8px}
 
+.settings-btn{width:39px;height:39px;border:1px solid var(--line);border-radius:13px;background:#fff;color:#52617c;font-size:20px;cursor:pointer;box-shadow:0 4px 12px #1f2d4e0a}
+.action-select{max-width:150px;border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff;color:var(--ink);font:inherit;font-size:11px}
+.position-preview{height:180px;border:1px dashed #cbd2e1;border-radius:18px;background:linear-gradient(135deg,#f5f7fc,#e9edf7);position:relative;margin:12px 0;overflow:hidden}
+.fake-island{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:#111827;color:white;border-radius:22px;padding:9px 22px;font-size:10px;letter-spacing:3px;box-shadow:0 4px 12px #0003;transition:all .2s}
+.position-controls{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:12px}
+.position-controls button{border:1px solid var(--line);border-radius:10px;background:#fff;padding:9px 4px;color:var(--ink);font-size:11px;cursor:pointer}
+.save-state{font-size:11px;color:var(--green);margin-left:10px}
+.selection-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 0}
+.select-app{display:flex;align-items:center;gap:7px;padding:9px;border:1px solid var(--line);border-radius:11px;font-size:11px}
+.select-app input{accent-color:var(--blue)}
+.permission-row{display:flex;align-items:center;justify-content:space-between;padding:10px 2px;border-bottom:1px solid var(--line);font-size:12px}
+.permission-row small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.duration-choice{flex-wrap:wrap}.duration-choice button{min-width:28%;flex:1;text-align:center}
+body.dark{--bg:#101522;--surface:#1a2232;--ink:#edf1fa;--muted:#a0abc0;--line:#303a4d;--shadow:0 14px 38px #0004;background:linear-gradient(145deg,#101522,#151d2b)}
+body.dark .settings-btn,body.dark .action-select,body.dark .position-controls button,body.dark .choice button,body.dark .select-app{background:#202b3e;color:var(--ink);border-color:var(--line)}
+body.dark .position-preview{background:linear-gradient(135deg,#202b3e,#151d2b);border-color:#46536b}
+body.dark .choice button.active{background:#253252;border-color:#718be8}
+
+</style>
+</head>
+<body>
+<div class="shell">
+<header><div class="brand">Island<span>.</span></div><div style="display:flex;align-items:center;gap:10px"><div class="pill"><i class="dot"></i><span id="stateText">Ready</span></div><button class="settings-btn" id="openSettings" aria-label="Settings">⚙</button></div></header>
+<div class="status"><div><strong>Personal Island Control</strong><small>Manage your island experience</small></div><span style="font-size:21px">◉</span></div>
+<section class="master">
+<div class="eyebrow">Master Switch</div>
+<button class="power" id="masterBtn" type="button" aria-label="Island is on" aria-pressed="true">
+<svg class="power-mark" viewBox="0 0 48 48" aria-hidden="true">
+<path d="M24 5v19"/><path d="M14.2 10.8a19 19 0 1 0 19.6 0"/>
+</svg></button>
+<div class="helper" id="masterHint">Enable/Disable Island</div>
+</section>
+<div class="section-title">Main settings</div>
+<div class="menu">
+<button class="item" data-panel="apps"><span class="ico">▦</span><span class="copy"><b>Supported Apps</b><small>Manage integrations and customise their order.</small></span><span class="chev">›</span></button>
+<button class="item" data-panel="notifications"><span class="ico">♧</span><span class="copy"><b>Notifications</b><small>Incoming app notifications</small></span><span class="chev">›</span></button>
+<button class="item" data-panel="shortcuts"><span class="ico">⚝</span><span class="copy"><b>Shortcuts &amp; Gestures</b><small>Open apps and controls with a tap, hold or swipe.</small></span><span class="chev">›</span></button>
+<button class="item" data-panel="capsule"><span class="ico">◌</span><span class="copy"><b>Collapsed Capsule Events</b><small>Manage event indications and animations.</small></span><span class="chev">›</span></button>
+</div>
+<section class="panel" id="apps">
+<div class="panel-head"><button class="back" data-close>‹ Back</button><h2>Supported Apps</h2></div>
+<div class="app-row"><div class="app-info"><b>Enable / Disable All</b><small>Master switch for all integrations</small></div><button class="switch" id="allApps"></button></div>
+<p style="font-weight:800;letter-spacing:1px;font-size:10px">INTEGRATIONS &amp; ORDER</p>
+<div class="note">Free plan reference layout · Toggle individual integrations below.</div>
+<div id="appList"></div>
+</section>
+<section class="panel" id="notifications">
+<div class="panel-head"><button class="back" data-close>‹ Back</button><h2>Notifications</h2></div>
+<div class="app-row"><div class="app-info"><b>Show incoming app notifications</b><small>Display notifications in Island</small></div><button class="switch on" id="notifToggle"></button></div>
+<div class="note"><b>ⓘ Silent notifications aren't shown</b><br>Low-importance and background-service notifications may be filtered to reduce clutter.</div>
+<p style="font-weight:800;letter-spacing:1px;font-size:10px">NOTIFICATION BEHAVIOUR</p>
+<div style="font-size:13px;font-weight:700">Notification mode</div>
+<div class="choice"><button class="active" data-mode="Minimized"><b>◉ Minimized</b><small>Show a collapsed pill first (recommended)</small></button><button data-mode="Expanded"><b>○ Expanded</b><small>Show notifications directly in expanded mode</small></button></div>
+<div class="range-label"><span>Auto-hide delay</span><b id="delayText">2 seconds</b></div>
+<input class="range" id="delay" type="range" min="1" max="10" value="2">
+<button class="primary" id="testNotif" style="margin-top:16px">▷ Send test notification</button>
+<p id="testResult" class="sub"></p>
+<div class="section-title">Applications</div>
+<div class="note">প্রতিটি অ্যাপের পাশে আলাদা সুইচ দিয়ে Island notification চালু বা বন্ধ করুন। প্রোটোটাইপে নমুনা অ্যাপ দেখানো হয়েছে; ইনস্টল করা সব অ্যাপ স্বয়ংক্রিয়ভাবে দেখাতে Android সংস্করণে Notification Access যুক্ত করতে হবে।</div>
+<div id="notificationApps"></div>
+<div class="section-title">Visibility</div>
+<div class="app-row"><div class="app-info"><b>Hide in selected apps</b><small>Hide Island in apps selected below</small></div><button class="switch" id="hideAppsToggle"></button></div>
+<div id="hiddenApps" class="selection-list"></div>
+<div class="app-row"><div class="app-info"><b>Auto-hide during streaming</b><small>YouTube, Netflix, Prime Video and other streaming apps</small></div><button class="switch" id="streamToggle"></button></div>
+<div class="app-row"><div class="app-info"><b>Lock screen visibility</b><small>Show or hide Island on the lock screen</small></div><button class="switch on" id="lockToggle"></button></div>
+</section>
+<section class="panel" id="settings">
+<div class="panel-head"><button class="back" data-close>‹ Back</button><h2>Settings</h2></div>
+<div class="section-title">Appearance</div>
+<div class="app-row"><div class="app-info"><b>Theme</b><small>Choose the app appearance</small></div></div>
+<div class="choice theme-choice">
+<button class="active" data-theme="Light"><b>☀ Light</b><small>Bright interface</small></button>
+<button data-theme="Dark"><b>◐ Dark</b><small>Dark interface</small></button>
+<button data-theme="System"><b>◉ System</b><small>Follow device setting</small></button>
+</div>
+<div class="section-title">Expressive Island</div>
+<div class="app-row"><div class="app-info"><b>Appearance &amp; Position</b><small>Adjust portrait and landscape placement</small></div></div>
+<div class="note">Choose an orientation, move the preview with the directional controls, then save. Saved position is kept at the top edge of the selected orientation.</div>
+<div class="choice"><button class="active" data-orientation="Portrait"><b>▯ Portrait</b></button><button data-orientation="Landscape"><b>▭ Landscape</b></button></div>
+<div class="position-preview" id="positionPreview"><div class="fake-island" id="fakeIsland">● ●</div></div>
+<div class="position-controls">
+<button data-move="up">↑ Up</button><button data-move="left">← Left</button><button data-move="right">Right →</button><button data-move="down">↓ Down</button>
+</div>
+<button class="primary" id="savePosition">Save position</button><span class="save-state" id="positionSaved"></span>
+<div class="section-title">Island Customization</div>
+<div class="setting-card"><b>Animation Speed</b><small>Island animation speed</small><div class="setting-line"><span>Slow</span><input id="animationSpeed" type="range" min="0.5" max="2" step="0.1" value="1"><b id="animationSpeedValue">1.0×</b></div></div>
+<div class="setting-card"><b>Island Size</b><small>Adjust the capsule width and height</small><div class="setting-line"><span>Size</span><input id="islandSize" type="range" min="80" max="130" step="5" value="100"><b id="islandSizeValue">100%</b></div></div>
+<div class="setting-card"><b>Color Customization</b><small>Choose the accent color used by the interface and Island preview</small><div class="setting-line"><label for="accentColor">Accent color</label><input id="accentColor" type="color" value="#4169e1"></div><div class="setting-actions"><button class="secondary" data-color="#4169e1">Blue</button><button class="secondary" data-color="#19b56b">Green</button><button class="secondary" data-color="#9b59b6">Purple</button><button class="secondary" data-color="#f08a24">Orange</button></div></div>
+<div class="section-title">Power &amp; Privacy</div>
+<div class="setting-card"><b>Battery Saving</b><small>Reduce motion and visual effects to help conserve battery. This prototype cannot control Android system power usage.</small><div class="setting-line"><span>Battery saver mode</span><button class="switch" id="batterySaver"></button></div></div>
+<div class="setting-card"><b>Privacy Settings</b><small>Choose what the prototype should show. Actual notification filtering requires Android permissions and native implementation.</small><div class="setting-line"><span>Hide notification content</span><button class="switch" id="hideContent"></button></div><div class="setting-line"><span>Hide sensitive previews</span><button class="switch on" id="hideSensitive"></button></div></div>
+<div class="section-title">Sound &amp; Haptics</div>
+<div class="setting-card"><b>Custom Sound &amp; Haptics</b><div class="setting-line"><span>Sound effects</span><button class="switch on" id="soundToggle"></button></div><div class="setting-line"><span>Vibration feedback</span><button class="switch on" id="vibrationToggle"></button></div><div class="setting-line"><label for="soundStyle">Sound style</label><select id="soundStyle"><option value="soft">Soft</option><option value="classic">Classic</option><option value="none">None</option></select></div><div class="feature-note">Sound and vibration preview are UI preferences; real device haptics/audio need Android integration.</div></div>
+<div class="section-title">Backup &amp; Restore</div>
+<div class="setting-card"><b>Save your preferences</b><small>Export the prototype's saved preferences as a JSON backup, or restore a previously exported file.</small><div class="setting-actions"><button class="primary" id="backupSettings">Export Backup</button><button class="secondary" id="restoreSettings">Restore Backup</button><input id="restoreFile" type="file" accept="application/json,.json"></div><p id="backupFeedback" class="feature-note" aria-live="polite"></p></div>
+<div class="section-title">Permissions &amp; App Capability</div>
+<div class="note">প্রয়োজন অনুযায়ী Android-এর সিস্টেম সেটিংস থেকে অনুমতি চালু করতে হবে। এই প্রোটোটাইপে নিচের তালিকাটি প্রস্তুতিমূলক; কোনো অনুমতি নিজে থেকে চালু হয় না।</div>
+<div id="permissionList"></div>
+<div class="section-title">Help &amp; Support</div>
+<button class="item" id="emailSupport"><span class="ico">✉</span><span class="copy"><b>Report a bug / Contact support</b><small>Email support team</small></span><span class="chev">›</span></button>
+<button class="item" id="shareApp"><span class="ico">↗</span><span class="copy"><b>Share app</b><small>Share this personal app</small></span><span class="chev">›</span></button>
+<button class="item" id="supportPage"><span class="ico">ⓘ</span><span class="copy"><b>Supported</b><small>Support information and future updates</small></span><span class="chev">›</span></button>
+<button class="item" id="clearData"><span class="ico">⌫</span><span class="copy"><b>Clear diagnostics data</b><small>Clear locally stored diagnostic information</small></span><span class="chev">›</span></button>
+<p id="settingsFeedback" class="sub"></p>
+</section>
+
+<section class="panel" id="shortcuts">
+<div class="panel-head"><button class="back" data-close>‹ Back</button><h2>Shortcuts &amp; Gestures</h2></div>
+<p>Choose what happens when you tap or long-press the Island.</p>
+<div class="section-title">Single tap action</div>
+<div class="app-row"><div class="app-info"><b>Action</b><small>Choose your preferred shortcut</small></div><select id="singleAction" class="action-select"><option>Open menu</option><option>Take screenshot</option><option>Open widget</option><option>Launch selected app</option><option>Toggle flashlight</option><option>Volume control</option><option>Brightness control</option></select></div>
+<div class="app-row"><div class="app-info"><b>Selected app</b><small>Used when Launch selected app is chosen</small></div><select id="singleApp" class="action-select"><option>YouTube</option><option>Chrome</option><option>Camera</option><option>Google Maps</option><option>Settings</option></select></div>
+<div class="section-title">Long-press action</div>
+<div class="app-row"><div class="app-info"><b>Action</b><small>Choose what long press does</small></div><select id="longAction" class="action-select"><option>Open menu</option><option>Take screenshot</option><option>Open widget</option><option>Launch selected app</option><option>Toggle flashlight</option><option>Volume control</option><option>Brightness control</option></select></div>
+<div class="app-row"><div class="app-info"><b>Haptic feedback</b><small>Vibrate on supported gestures</small></div><button class="switch on" id="hapticToggle"></button></div>
+<button class="primary" id="saveGestures">Save gesture settings</button><span class="save-state" id="gestureSaved"></span>
+</section>
+
+<section class="panel" id="capsule">
+<div class="panel-head"><button class="back" data-close>‹ Back</button><h2>Collapsed Capsule Events</h2></div>
+<p>Choose how long event indicators remain visible. Enable or disable each event independently.</p>
+<div class="section-title">Event duration</div>
+<div class="choice duration-choice">
+<button class="active" data-duration="2"><b>2 seconds</b></button><button data-duration="5"><b>5 seconds</b></button><button data-duration="10"><b>10 seconds</b></button><button data-duration="20"><b>20 seconds</b></button><button data-duration="30"><b>30 seconds</b></button>
+</div>
+<div class="section-title">Events</div>
+<div id="eventList"></div>
+<button class="primary" id="saveEvents" style="margin-top:15px">Save event settings</button><span class="save-state" id="eventsSaved"></span>
+</section>
+<footer>Personal Island · Prototype 03</footer>
+</div>
+<script>
+const master=document.getElementById('masterBtn');let enabled=true;
+master.addEventListener('click',()=>{
+ enabled=!enabled;
+ master.classList.toggle('off',!enabled);
+ master.setAttribute('aria-pressed',String(enabled));
+ master.setAttribute('aria-label',enabled?'Island is on':'Island is off');
+ document.getElementById('stateText').textContent=enabled?'Ready':'Disabled';
+ document.getElementById('masterHint').textContent=enabled?'Island is enabled':'Island is disabled';
+});
+document.querySelectorAll('.item').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.panel').forEach(p=>p.classList.remove('open'));document.getElementById(b.dataset.panel).classList.add('open');}));
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('.panel').classList.remove('open')));
+function wireSwitch(el){el.addEventListener('click',()=>el.classList.toggle('on'))}
+const apps=[['♫','Media Player','Music, podcasts and audiobooks',false],['⚑','Gravl','Workout rest timers',false],['➤','Navigation','Google Maps turn-by-turn navigation',false],['▤','Flashlight','Torch brightness control',false],['◴','Clock','Timers and stopwatches',false],['ϟ','Charging','Battery level and charging status',true],['◉','Sports Scoreline','Google Sports live scores and match updates',false],['🎙','Voice Recording','Google Recorder activity and recording status',false],['▰','Progress','Progress notifications',true]];
+const list=document.getElementById('appList');
+apps.forEach(([ico,name,desc,on])=>{const row=document.createElement('div');row.className='app-row';row.innerHTML=`<div class="app-icon">${ico}</div><div class="app-info"><b>${name}</b><small>${desc}</small></div><button class="switch ${on?'on':''}" aria-label="Toggle ${name}"></button><span style="color:#8790a1">⋮</span>`;wireSwitch(row.querySelector('.switch'));list.appendChild(row)});
+document.getElementById('allApps').addEventListener('click',e=>{e.currentTarget.classList.toggle('on');const on=e.currentTarget.classList.contains('on');list.querySelectorAll('.switch').forEach(s=>s.classList.toggle('on',on));});
+wireSwitch(document.getElementById('notifToggle'));
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-mode]').forEach(x=>x.classList.remove('active'));b.classList.add('active')}));
+document.getElementById('delay').addEventListener('input',e=>document.getElementById('delayText').textContent=e.target.value+' seconds');
+document.getElementById('testNotif').addEventListener('click',()=>document.getElementById('testResult').textContent='Test notification preview triggered (prototype).');
+
+// Settings panel and configurable prototype controls
+document.getElementById('openSettings').addEventListener('click',()=>{
+ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('open'));
+ document.getElementById('settings').classList.add('open');
+});
+document.querySelectorAll('[data-theme]').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('[data-theme]').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+ document.body.classList.toggle('dark',b.dataset.theme==='Dark');
+}));
+let pos={x:50,y:8},orientation='Portrait';
+document.querySelectorAll('[data-orientation]').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('[data-orientation]').forEach(x=>x.classList.remove('active'));b.classList.add('active');orientation=b.dataset.orientation;
+ document.getElementById('positionPreview').style.height=orientation==='Portrait'?'180px':'110px';renderPosition();
+}));
+function renderPosition(){const el=document.getElementById('fakeIsland');el.style.left=pos.x+'%';el.style.top=pos.y+'px';el.style.transform='translateX(-50%)';}
+document.querySelectorAll('[data-move]').forEach(b=>b.addEventListener('click',()=>{
+ const step=5;if(b.dataset.move==='left')pos.x=Math.max(8,pos.x-step);if(b.dataset.move==='right')pos.x=Math.min(92,pos.x+step);
+ if(b.dataset.move==='up')pos.y=Math.max(4,pos.y-5);if(b.dataset.move==='down')pos.y=Math.min(120,pos.y+5);renderPosition();
+}));
+document.getElementById('savePosition').addEventListener('click',()=>{document.getElementById('positionSaved').textContent='✓ Position saved ('+orientation+')';});
+const hiddenNames=['YouTube','Netflix','Prime Video','Disney+ Hotstar','JioCinema','Chrome','Instagram','Camera','Gallery','Maps','Other apps'];
+const notificationApps=document.getElementById('notificationApps');
+['Media Player','Gravl','Navigation','Flashlight','Clock','Charging','Sports Scoreline','Voice Recording','Progress','YouTube','Netflix','Prime Video','Chrome','Instagram','Camera','Gallery','Maps'].forEach((name,i)=>{const row=document.createElement('div');row.className='app-row';row.innerHTML='<div class="app-icon">'+(['♫','⚑','➤','▤','◴','ϟ','◉','🎙','▰','▶','▣','▶','🌐','◎','📷','▧','➤'][i])+'</div><div class="app-info"><b>'+name+'</b><small>Allow Island notifications</small></div><button class="switch on" aria-label="Toggle '+name+' notifications"></button>';wireSwitch(row.querySelector('.switch'));notificationApps.appendChild(row)});
+const hidden=document.getElementById('hiddenApps');
+hiddenNames.forEach(n=>{const l=document.createElement('label');l.className='select-app';l.innerHTML='<input type="checkbox"> <span>'+n+'</span>';hidden.appendChild(l)});
+['hideAppsToggle','streamToggle','lockToggle','hapticToggle'].forEach(id=>wireSwitch(document.getElementById(id)));
+const perms=['Display over other apps','Accessibility service','Notification access','Modify system settings','Do Not Disturb access','Nearby devices / Bluetooth','Battery optimisation'];
+const permissionList=document.getElementById('permissionList');
+perms.forEach(p=>{const r=document.createElement('div');r.className='permission-row';r.innerHTML='<span>'+p+'<small>Android system permission · user approval required</small></span><span style="color:#8a94a7">›</span>';permissionList.appendChild(r)});
+document.getElementById('emailSupport').addEventListener('click',()=>{document.getElementById('settingsFeedback').textContent='Support email address will be configured before release.'});
+document.getElementById('shareApp').addEventListener('click',async()=>{if(navigator.share){try{await navigator.share({title:'Island app',text:'Personal Island app prototype'});}catch(e){}}else document.getElementById('settingsFeedback').textContent='Share is not supported in this browser.'});
+document.getElementById('supportPage').addEventListener('click',()=>document.getElementById('settingsFeedback').textContent='Support centre placeholder — more support options can be added later.');
+document.getElementById('clearData').addEventListener('click',()=>{if(confirm('Clear prototype preferences and diagnostic data?')){['island-v3-settings','island-v3-enabled'].forEach(k=>localStorage.removeItem(k));document.getElementById('settingsFeedback').textContent='Prototype preferences cleared. Reload to reset all controls.';}});
+document.getElementById('saveGestures').addEventListener('click',()=>document.getElementById('gestureSaved').textContent='✓ Saved in this prototype');
+document.querySelectorAll('[data-duration]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-duration]').forEach(x=>x.classList.remove('active'));b.classList.add('active')}));
+const events=['Battery charging','Device unlocked','App updated','Wi-Fi connected','Wi-Fi disconnected','Headphones connected','Headphones disconnected','Bluetooth connected','Bluetooth disconnected','Airplane mode ON','Airplane mode OFF','Hotspot enabled','Hotspot disabled','VPN enabled','VPN disabled','Do Not Disturb enabled','Do Not Disturb disabled','Brightness decreased','Brightness increased','Dark theme enabled','Dark theme disabled','Auto-rotate enabled','Auto-rotate disabled','Sound profile changed','USB device connected','USB device disconnected'];
+const eventList=document.getElementById('eventList');
+events.forEach((name,i)=>{const r=document.createElement('div');r.className='app-row';r.innerHTML='<div class="app-icon">'+(['ϟ','🔓','↻','⌁','⌁','🎧','🎧','ᛒ','ᛒ','✈','✈','◉','◉','◈','◈','☾','☾','☀','☀','◐','◐','▣','▣','♫','⌁','⌁'][i])+'</div><div class="app-info"><b>'+name+'</b><small>Event indicator</small></div><span class="event-status" style="font-size:11px;color:'+(i%3===0?'#19a66a':'#a0a7b5')+'">'+(i%3===0?'✓ Enabled':'× Disabled')+'</span><button class="switch '+(i%3===0?'on':'')+'" aria-label="Toggle '+name+'"></button>';wireSwitch(r.querySelector('.switch'));const sw=r.querySelector('.switch'),st=r.querySelector('.event-status');sw.addEventListener('click',()=>{st.textContent=sw.classList.contains('on')?'✓ Enabled':'× Disabled';st.style.color=sw.classList.contains('on')?'#19a66a':'#a0a7b5'});eventList.appendChild(r)});
+document.getElementById('saveEvents').addEventListener('click',()=>document.getElementById('eventsSaved').textContent='✓ Event preferences saved in this prototype');
+
+
+// Version 03: persistent preferences and the seven requested settings features.
+const v3Key='island-v3-settings';
+const v3Defaults={animationSpeed:1,islandSize:100,accentColor:'#4169e1',batterySaver:false,hideContent:false,hideSensitive:true,sound:true,vibration:true,soundStyle:'soft'};
+let v3={...v3Defaults};
+try{v3={...v3,...JSON.parse(localStorage.getItem(v3Key)||'{}')}}catch(e){}
+function saveV3(){try{localStorage.setItem(v3Key,JSON.stringify(v3))}catch(e){}}
+function setSwitch(id,on){const el=document.getElementById(id);if(el)el.classList.toggle('on',!!on)}
+function applyV3(){
+ const speed=document.getElementById('animationSpeed'),size=document.getElementById('islandSize'),color=document.getElementById('accentColor');
+ speed.value=v3.animationSpeed;document.getElementById('animationSpeedValue').textContent=Number(v3.animationSpeed).toFixed(1)+'×';
+ size.value=v3.islandSize;document.getElementById('islandSizeValue').textContent=v3.islandSize+'%';color.value=v3.accentColor;
+ document.documentElement.style.setProperty('--blue',v3.accentColor);
+ document.getElementById('fakeIsland').style.transform=`translateX(-50%) scale(${v3.islandSize/100})`;
+ document.querySelectorAll('.power,.switch,.item,.fake-island').forEach(el=>el.style.transitionDuration=(v3.batterySaver?0.08:0.2)/v3.animationSpeed+'s');
+ ['batterySaver','hideContent','hideSensitive','soundToggle','vibrationToggle'].forEach(id=>setSwitch(id,v3[({batterySaver:'batterySaver',hideContent:'hideContent',hideSensitive:'hideSensitive',soundToggle:'sound',vibrationToggle:'vibration'})[id]]));
+ document.getElementById('soundStyle').value=v3.soundStyle;
+}
+applyV3();
+function bindRange(id,key,labelId,format){document.getElementById(id).addEventListener('input',e=>{v3[key]=Number(e.target.value);document.getElementById(labelId).textContent=format(v3[key]);if(key==='islandSize')document.getElementById('fakeIsland').style.transform=`translateX(-50%) scale(${v3.islandSize/100})`;if(key==='animationSpeed')document.querySelectorAll('.power,.switch,.item,.fake-island').forEach(el=>el.style.transitionDuration=(v3.batterySaver?0.08:0.2)/v3.animationSpeed+'s');saveV3()})}
+bindRange('animationSpeed','animationSpeed','animationSpeedValue',v=>v.toFixed(1)+'×');
+bindRange('islandSize','islandSize','islandSizeValue',v=>v+'%');
+document.getElementById('accentColor').addEventListener('input',e=>{v3.accentColor=e.target.value;document.documentElement.style.setProperty('--blue',v3.accentColor);saveV3()});
+document.querySelectorAll('[data-color]').forEach(b=>b.addEventListener('click',()=>{v3.accentColor=b.dataset.color;document.getElementById('accentColor').value=v3.accentColor;document.documentElement.style.setProperty('--blue',v3.accentColor);saveV3()}));
+[['batterySaver','batterySaver'],['hideContent','hideContent'],['hideSensitive','hideSensitive'],['soundToggle','sound'],['vibrationToggle','vibration']].forEach(([id,key])=>document.getElementById(id).addEventListener('click',e=>{v3[key]=e.currentTarget.classList.toggle('on');if(key==='batterySaver')applyV3();saveV3()}));
+document.getElementById('soundStyle').addEventListener('change',e=>{v3.soundStyle=e.target.value;saveV3()});
+document.getElementById('backupSettings').addEventListener('click',()=>{const data={app:'Personal Island',version:3,exportedAt:new Date().toISOString(),settings:v3};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='island-settings-backup-v3.json';a.click();URL.revokeObjectURL(url);document.getElementById('backupFeedback').textContent='Backup export started.'});
+document.getElementById('restoreSettings').addEventListener('click',()=>document.getElementById('restoreFile').click());
+document.getElementById('restoreFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());const restored=data.settings||data;if(typeof restored!=='object'||restored===null)throw new Error('Invalid backup');v3={...v3Defaults,...restored};saveV3();applyV3();document.getElementById('backupFeedback').textContent='Backup restored successfully.'}catch(err){document.getElementById('backupFeedback').textContent='Could not restore: invalid JSON backup.'}e.target.value=''});
+// Remember the master switch state between prototype sessions.
+try{enabled=localStorage.getItem('island-v3-enabled')!=='false';master.classList.toggle('off',!enabled);master.setAttribute('aria-pressed',String(enabled));master.setAttribute('aria-label',enabled?'Island is on':'Island is off');document.getElementById('stateText').textContent=enabled?'Ready':'Disabled';document.getElementById('masterHint').textContent=enabled?'Island is enabled':'Island is disabled'}catch(e){}
+const originalMasterClick=master.onclick;
+master.addEventListener('click',()=>{try{localStorage.setItem('island-v3-enabled',String(enabled))}catch(e){}});
+
+</script>
+</body>
+</html>
